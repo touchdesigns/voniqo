@@ -1,6 +1,1 @@
-{
-  "versionCode": 7,
-  "versionName": "1.1",
-  "url": "https://github.com/touchdesigns/voniqo/releases/download/app/Voniqo-sell.apk",
-  "notes": "Favourites section, in-app updates, plus navigation and standby fixes."
-}
+{"versionCode": 119, "versionName": "1.17.2", "url": "https://get.touchdesigns.net/Voniqo-1.17.2.apk", "notes": "New: Settings › Free TV countries — every country shows by default (including channels like Canale 5, Italia 1 and Rete 4, marked \"Italy only\"). Untick the countries you don't need and only the ones you keep stay in Free TV. Channels marked \"… only\" still play only where their broadcaster allows."}
