@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voniqo — free TV and radio on your TV box, one payment for life</title>
+<meta name="description" content="Voniqo turns your Android TV box or Android TV into free TV and radio: about 1,800 free-to-air channels from over 80 countries and radio from around the world. No subscription: €30, one payment for life.">
+<!--
+  Customer page for "Voniqo only" boxes (Free TV + Radio, app 1.17.0+), sold by the owner as a
+  reseller. Static, no scripts: it is shared by link (WhatsApp, Facebook), so the og: tags give
+  the preview card. Contact and price are the only things to change here.
+-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voniqo — free TV and radio on your TV, €30 for life">
+<meta property="og:description" content="About 1,800 free-to-air channels and radio from around the world on your Android TV box. €30, one payment, for life. No subscription.">
+<meta property="og:image" content="https://panel.touchdesigns.net/logo.png">
+<meta name="theme-color" content="#061416">
+<style>
+  /* ── Theme: same teal as the app and the reseller page ── */
+  :root {
+    --bg: #061416; --bg-2: #0a2427; --card: #0d2a2d; --card-2: #10343a; --line: #1b4a4c;
+    --text: #e9f3f2; --muted: #9db8b5; --teal: #18c7b6; --teal-br: #45e3d1; --teal-deep: #0c8577;
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(1200px 600px at 80% -10%, #0f3d3d 0%, transparent 60%), linear-gradient(170deg, var(--bg), var(--bg-2));
+    color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--teal-br); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 64px 0; border-top: 1px solid rgba(69, 227, 209, .08); }
+  h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 680px; }
+  .eyebrow { color: var(--teal-br); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  .hl { color: var(--text); font-weight: 700; }
+
+  /* ── Top bar and hero ── */
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; text-decoration: none; color: var(--text); }
+  .brand img { width: 40px; height: auto; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--teal); color: #032622; }
+  .btn.primary:hover { background: var(--teal-br); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--teal); }
+  .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; padding: 40px 22px 72px; } /* keeps .wrap's side margin */
+  .hero .logo-big { justify-self: center; width: min(260px, 70%); filter: drop-shadow(0 30px 60px rgba(24, 199, 182, .25)); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; color: var(--muted); }
+  .fact b { color: var(--text); }
+
+  /* ── Cards ── */
+  .grid { display: grid; gap: 16px; margin-top: 28px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .ico { width: 42px; height: 42px; border-radius: 12px; background: rgba(24, 199, 182, .14); display: grid; place-items: center; margin-bottom: 14px; }
+  .ico svg { width: 22px; height: 22px; stroke: var(--teal-br); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  ul.ticks { list-style: none; padding: 0; margin: 12px 0 0; }
+  ul.ticks li { padding-left: 28px; position: relative; margin: 8px 0; color: var(--muted); font-size: 16px; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 9px; border-left: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal); transform: rotate(-45deg); }
+  ul.ticks li b { color: var(--text); font-weight: 600; }
+
+  /* ── Steps ── */
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #032622; font-weight: 800; margin-bottom: 12px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ── Offer ── */
+  .offer { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; margin-top: 28px; }
+  .offer-card { background: linear-gradient(160deg, var(--card-2), var(--card)); border: 1px solid var(--teal-deep); border-radius: var(--r); padding: 28px; }
+  .big { font-size: clamp(30px, 4vw, 42px); font-weight: 800; color: var(--teal-br); line-height: 1.1; margin: 8px 0 4px; }
+
+  /* ── FAQ ── */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; float: right; color: var(--teal-br); font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 16px; }
+
+  /* ── Contact ── */
+  .final { text-align: center; }
+  .final .cta { justify-content: center; }
+  .mail { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: var(--text); text-decoration: none; word-break: break-all; }
+  .mail:hover { color: var(--teal-br); }
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: 13px; border-top: 1px solid rgba(69, 227, 209, .08); }
+
+  @media (max-width: 860px) {
+    .hero, .offer { grid-template-columns: 1fr; }
+    .hero .logo-big { order: -1; width: 160px; }
+    .g3, .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .g3, .g2, .steps { grid-template-columns: 1fr; }
+    header .btn { padding: 10px 16px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="https://panel.touchdesigns.net/mark.png" alt="">Voniqo</a>
+    <a class="btn primary" href="#order">Order now</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Free TV and radio, on your TV</div>
+      <h1>Hundreds of free channels. No monthly bill.</h1>
+      <p class="lead">
+        Voniqo turns your Android TV box, stick or Android TV into free TV and radio:
+        <span class="hl">about 1,800 free-to-air channels</span> from over 80 countries, and radio stations
+        from Malta and around the world. <span class="hl">€30, one payment, for life.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#order">Order now</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <div class="facts">
+        <span class="fact"><b>No</b> subscription</span>
+        <span class="fact"><b>€30</b> once, for life</span>
+        <span class="fact"><b>~1,800</b> free TV channels</span>
+        <span class="fact"><b>Radio</b> from Malta and the world</span>
+        <span class="fact"><b>Free</b> updates</span>
+      </div>
+    </div>
+    <img class="logo-big" src="https://panel.touchdesigns.net/logo.png" alt="Voniqo">
+  </div>
+
+  <!-- What you get -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">What you get</div>
+      <h2>TV and radio from around the world, made for the remote.</h2>
+      <div class="grid g3">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <h3>Free TV</h3>
+          <p>About 1,800 free-to-air channels: national channels from over 80 countries, plus news, business, weather, documentary and music channels. Your own country comes first.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="3"/><path d="M5.5 7.5a9 9 0 0 0 0 11M18.5 7.5a9 9 0 0 1 0 11M8.3 10.3a4.5 4.5 0 0 0 0 5.4M15.7 10.3a4.5 4.5 0 0 1 0 5.4"/></svg></div>
+          <h3>Radio</h3>
+          <p>Maltese stations, including DAB stations, plus radio from around the world: by country, by genre, the most popular, or search by name.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div>
+          <h3>Looked after for you</h3>
+          <p>The channel list is checked every day and broken links are removed. If a channel stops, Voniqo moves to a backup link by itself.</p>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Easy on the sofa</h3>
+          <ul class="ticks">
+            <li><b>Preview</b> a channel while you browse, full screen with one press</li>
+            <li><b>Favourites</b> and recently watched, one press away</li>
+            <li>Search, with <b>voice search</b> on remotes with a microphone</li>
+            <li>Larger text sizes, <b>English and Italian</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Works on</h3>
+          <ul class="ticks">
+            <li><b>Android TV boxes and sticks</b></li>
+            <li>Televisions with <b>Android TV or Google TV</b> built in</li>
+            <li>Android phones and tablets</li>
+            <li>Android 6 or newer, with a home internet connection</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="eyebrow">How it works</div>
+      <h2>Watching in a few minutes.</h2>
+      <div class="steps">
+        <div class="step"><h3>Order</h3><p>Contact us. It's €30, paid once, and we'll tell you how to pay.</p></div>
+        <div class="step"><h3>Install</h3><p>Install Voniqo on your box from <a href="https://get.touchdesigns.net/">get.touchdesigns.net</a>, or we can do it for you.</p></div>
+        <div class="step"><h3>Send the code</h3><p>Open Voniqo: it shows a short code on the screen. Send it to us.</p></div>
+        <div class="step"><h3>Watch</h3><p>We activate your box. It unlocks by itself within seconds, with Free TV and Radio ready.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The offer -->
+  <section id="order">
+    <div class="wrap">
+      <div class="eyebrow">Order</div>
+      <h2>One payment. Yours for the life of the box.</h2>
+      <div class="offer">
+        <div class="offer-card">
+          <h3>Voniqo — Free TV and Radio</h3>
+          <div class="big">€30 <span style="font-size:18px;font-weight:600;color:var(--muted)">one payment, for life</span></div>
+          <p class="muted" style="margin:0">No subscription, no monthly bill.</p>
+          <ul class="ticks">
+            <li><b>One payment</b> activates your box for life</li>
+            <li>About 1,800 free TV channels and radio from around the world</li>
+            <li><b>Free updates</b>, offered on your TV screen</li>
+            <li>Changing box later? We move it to the new one, free</li>
+          </ul>
+          <div class="cta"><a class="btn primary" href="mailto:touchdesigns@gmail.com?subject=Voniqo%20Free%20TV%20order">Order by email</a></div>
+        </div>
+        <div class="offer-card">
+          <h3>Tell us in your email</h3>
+          <ul class="ticks">
+            <li>Your name</li>
+            <li>The device you have (TV box, stick, or the TV's make)</li>
+            <li>The code Voniqo shows on your screen, if you've already installed it</li>
+          </ul>
+          <p class="muted small" style="margin-top:14px">We'll reply with how to pay the €30.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Questions</div>
+      <h2>Good to know</h2>
+      <details><summary>Is there really no monthly fee?</summary>
+        <p>Yes. You pay €30 once and your box is activated for life. Updates are free.</p></details>
+      <details><summary>Where do the channels come from?</summary>
+        <p>They are free-to-air streams that broadcasters make publicly available, from the community-maintained Free-TV list. Voniqo plays them; it doesn't host or sell channels.</p></details>
+      <details><summary>Do all channels always work?</summary>
+        <p>Most do. Broadcasters sometimes change or stop a stream, so the list is checked every day and Voniqo switches to a backup link when one is available. A few channels may be off from time to time.</p></details>
+      <details><summary>Can I watch channels from my home country while abroad?</summary>
+        <p>Some broadcasters only allow their stream inside their own country. Those channels appear only when the box is in that country; everything else works anywhere.</p></details>
+      <details><summary>Do I need a fast internet connection?</summary>
+        <p>A normal home broadband connection or good Wi-Fi is enough. HD channels need a steadier connection than radio.</p></details>
+      <details><summary>I don't have a TV box. Can you help?</summary>
+        <p>Yes, ask us. Any Android TV box or stick works, and so do televisions with Android TV or Google TV built in.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2>Questions or ready to order?</h2>
+      <p class="lead" style="margin:0 auto 18px">Email us and we'll get you watching.</p>
+      <a class="mail" href="mailto:touchdesigns@gmail.com?subject=Voniqo%20Free%20TV">touchdesigns@gmail.com</a>
+      <div class="cta"><a class="btn primary" href="mailto:touchdesigns@gmail.com?subject=Voniqo%20Free%20TV%20order">Order by email</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Voniqo is an independent media player. Free TV plays public free-to-air streams from the community-maintained
+    <a href="https://github.com/Free-TV/IPTV">Free-TV list</a>; Voniqo doesn't host, sell or own the channels, and their
+    broadcasters may change or stop them. Contact: <a href="mailto:touchdesigns@gmail.com">touchdesigns@gmail.com</a>. &copy; 2026 Voniqo.
+  </div>
+</footer>
+</body>
+</html>
